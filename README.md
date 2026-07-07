@@ -457,8 +457,32 @@ docker compose up -d --build
 ```
 
 ---
+12. Automated Database Backups (AWS S3)
 
-## Production Notes
+To ensure data integrity and disaster recovery, this project includes an automated backup system that dumps the MongoDB data and uploads it to an AWS S3 bucket.
+
+1. Script Setup
+Ensure `backup_script.sh` is present in the project root. This script performs:
+- A local mongodump of the `expense_tracker` database.
+- Uploads the compressed archive to your configured S3 bucket.
+
+2. Set Permissions
+Make the script executable:
+  chmod +x backup_script.sh
+
+3. Automate with Cron
+To run the backup automatically every hour, add a cron job:
+  crontab -e
+
+Add the following line to the end of the file:
+  0 * * * * /home/ubuntu/expense/backup_script.sh
+
+4. Verification
+Check if the cron job is scheduled:
+  crontab -l
+
+5. Maintenance (Lifecycle Policy)
+To manage storage costs on AWS S3, configure a "Lifecycle Rule" in your S3 Bucket settings to automatically transition or delete backup files older than 30 or 90 days.## Production Notes
 
 For a real production deployment, add:
 
